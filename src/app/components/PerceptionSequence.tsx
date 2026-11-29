@@ -5,9 +5,9 @@ import {ArrowLeft,ArrowRight} from "lucide-react";
 import Link from "next/link";
 
 const scenes=[
- {index:"01",label:"CONNECTION",title:"One network. Infinite intersections.",description:"Every person carries a new possibility for collaboration. The geometry forms a web of connected pathways.",href:"/hub",cta:"Explore Ascend Hub",kind:"intersections"},
- {index:"02",label:"KNOWLEDGE",title:"Change your perspective.",description:"Layered ideas become new ways of seeing. Knowledge transforms the pattern as you move through it.",href:"/academy",cta:"Explore Ascend Academy",kind:"perspective"},
- {index:"03",label:"STORYTELLING",title:"See beyond the surface.",description:"Light, composition, and perception reveal the stories behind a more connected world.",href:"/media",cta:"Explore Ascend Media",kind:"perception"}
+ {index:"01",label:"CONNECTION",title:"One network. Infinite intersections.",description:"Every person carries a new possibility for collaboration. The geometry forms a web of connected pathways.",href:"/hub",cta:"Explore Ascenders Hub",kind:"intersections"},
+ {index:"02",label:"KNOWLEDGE",title:"Change your perspective.",description:"Layered ideas become new ways of seeing. Knowledge transforms the pattern as you move through it.",href:"/academy",cta:"Explore Ascenders Academy",kind:"perspective"},
+ {index:"03",label:"STORYTELLING",title:"See beyond the surface.",description:"From food and farming to art, poetry, music and community action, one story opens the door to another.",href:"/media",cta:"Explore Ascenders Media",kind:"perception"}
 ];
 export default function PerceptionSequence(){
  const [index,setIndex]=useState(0);
@@ -26,7 +26,7 @@ export default function PerceptionSequence(){
         <p className="ascOverline">{scene.label}</p>
         <h2>{scene.title}</h2>
         <p>{scene.description}</p>
-        <Link href={scene.href} target="_blank" rel="noopener noreferrer" className="ascTextLink">{scene.cta} <ArrowRight size={17} aria-hidden="true"/></Link>
+        <Link href={["/hub","/academy","/media"].includes(scene.href)?("https://"+scene.href.slice(1)+".theascendersclub.com/"):scene.href} target="_blank" rel="noopener noreferrer" className="ascTextLink">{scene.cta} <ArrowRight size={17} aria-hidden="true"/></Link>
        </motion.div>
       </AnimatePresence>
       </div>

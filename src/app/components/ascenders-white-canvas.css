@@ -338,3 +338,20 @@
 .ascEditorialHome .ascPerceptionStage::after{background:linear-gradient(90deg,#f8faf5 5%,#f8faf5ed 35%,#f8faf51a 100%)}
 @media(max-width:600px){.ascEditorialPage .ascPlatformPanels{gap:12px;margin-top:24px}.ascEditorialPage .ascPlatformPanel{margin:0;clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}.ascEditorialPage .ascPlatformPanel1{clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}.ascEditorialPage .ascPlatformInside{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);padding:21px 15px;gap:8px;min-height:185px}.ascEditorialPage .ascPlatformPanel1 .ascPlatformInside{grid-template-columns:minmax(0,1fr) minmax(0,1.65fr)}.ascEditorialPage .ascPlatformPanel1 .ascPlatformCopy{padding-left:10px}.ascEditorialPage .ascPlatformCopy h2,.ascEditorialPage .ascPlatformCopy h3{font-size:clamp(24px,6.7vw,36px)}.ascEditorialPage .ascPlatformCopy p{font-size:14px;line-height:1.5}.ascPlatformIndex{font-size:10px;margin-bottom:8px}.ascPlatformCopy .ascOverline{font-size:9px}.ascPlatformAction,.ascEditorialPage .ascPlatformCopy .ascTextLink{font-size:12px;margin-top:13px}.ascEditorialPage .ascStoryHero .ascStoryGeometry{opacity:.19}.ascEditorialHome .ascPerceptionStage::after{background:linear-gradient(0deg,#f8faf5 7%,#f8faf5ed 44%,#f8faf533 100%)}}
 @media(prefers-reduced-motion:reduce){.ascPlatformOrbit,.ascEditorialPage .ascPlatformInside:before,.ascEditorialPage .ascPlatformInside:after,.ascEditorialPage .ascClosing:after{animation:none!important}.ascPlatformArt{transition:none}}
+
+/* 2026-11-28: homepage only — deeper sage canvas, preserve black geometry and layouts. */
+.ascSite:has(.ascEditorialHome){--night:#c2cdbd;background:#c2cdbd!important}
+.ascSite:has(.ascEditorialHome) .ascHeader{background:rgba(194,205,189,.96)}
+.ascSite:has(.ascEditorialHome) .ascMobileNav{background:#c2cdbd}
+.ascSite:has(.ascEditorialHome) .ascMenu{background:#c2cdbd}
+.ascSite:has(.ascEditorialHome) .ascHero{background:radial-gradient(ellipse at 77% 47%,#879e83,transparent 58%),#c2cdbd!important}
+.ascSite:has(.ascEditorialHome) .ascHero::before{background:linear-gradient(90deg,#c2cdbd 0%,#c2cdbdf0 28%,transparent 80%),linear-gradient(0deg,#c2cdbd 0%,transparent 27%)}
+.ascSite:has(.ascEditorialHome) .ascSection,.ascSite:has(.ascEditorialHome) .ascPerception,.ascSite:has(.ascEditorialHome) .ascFooter{background:#c2cdbd!important}
+.ascSite:has(.ascEditorialHome) .ascAlt.ascSection{background:radial-gradient(ellipse at 95% 10%,#a6bba1,transparent 60%),#b1c0ad!important}
+.ascSite:has(.ascEditorialHome) .ascPlatformInside{background:linear-gradient(125deg,#d4ddce,#b3c4ad 58%,#90a98b)}
+.ascSite:has(.ascEditorialHome) .ascPlatformPanel1 .ascPlatformInside{background:linear-gradient(35deg,#90a98b,#d4ddce 65%)}
+.ascSite:has(.ascEditorialHome) .ascPerceptionStage{background:linear-gradient(125deg,#d4ddce,#9db598)!important}
+.ascSite:has(.ascEditorialHome) .ascPerceptionStage::after{background:linear-gradient(90deg,#d4ddce 5%,#d4ddceed 35%,#d4ddce1a 100%)}
+.ascSite:has(.ascEditorialHome) .ascClosing{background:radial-gradient(ellipse at 50% 100%,#8da987,transparent 70%),#c2cdbd!important}
+.ascSite:has(.ascEditorialHome) .ascButtonOutline,.ascSite:has(.ascEditorialHome) .ascPerceptionTabs button:not(.isSelected),.ascSite:has(.ascEditorialHome) .ascPerceptionArrows button{background:#d4ddce!important}
+@media(max-width:760px){.ascSite:has(.ascEditorialHome) .ascPerceptionStage::after{background:linear-gradient(0deg,#d4ddce 7%,#d4ddceed 44%,#d4ddce33 100%)}}

@@ -1,0 +1,2 @@
+# 2026-11-28 scoped update
+Homepage only: deeper sage, black geometry preserved. Direct app subdomain navigation in new tabs. Media: expanded editorial scope, topic filters and cross-topic discovery from existing published catalogue; no fabricated releases. Approved Hub and Academy blobs untouched; Media hash updated only for requested editorial functionality. Parent 20f4babf1bc89e1a7960aa791e6033f75c30f7ec.
