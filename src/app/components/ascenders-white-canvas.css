@@ -355,3 +355,32 @@
 .ascSite:has(.ascEditorialHome) .ascClosing{background:radial-gradient(ellipse at 50% 100%,#8da987,transparent 70%),#c2cdbd!important}
 .ascSite:has(.ascEditorialHome) .ascButtonOutline,.ascSite:has(.ascEditorialHome) .ascPerceptionTabs button:not(.isSelected),.ascSite:has(.ascEditorialHome) .ascPerceptionArrows button{background:#d4ddce!important}
 @media(max-width:760px){.ascSite:has(.ascEditorialHome) .ascPerceptionStage::after{background:linear-gradient(0deg,#d4ddce 7%,#d4ddceed 44%,#d4ddce33 100%)}}
+
+/* Midnight editorial system: shared website only, standalone apps unaffected. */
+.ascSite,.ascSite:has(.ascHero),.ascSite:has(.ascEditorialHome),.ascSite:has(.ascCombinedAbout){--night:#10130f;--ink:#edf1e8;--bright:#edf1e8;--dim:#b0bdab;--gold:#b9cf9f;--line:#43513d;color:#edf1e8!important;background:#10130f!important;color-scheme:dark}
+.ascSite .ascHeader,.ascSite:has(.ascHero) .ascHeader,.ascSite:has(.ascEditorialHome) .ascHeader,.ascSite:has(.ascCombinedAbout) .ascHeader,.ascSite .ascMobileNav,.ascSite:has(.ascEditorialHome) .ascMobileNav{background:#171e18f5!important;border-color:#43513d}
+.ascSite .ascBrand,.ascSite .ascNav a,.ascSite .ascMobileNav a{color:#edf1e8!important}.ascSite .ascBrandLogo{filter:grayscale(1) brightness(0) invert(1)}
+.ascSite .ascMenu,.ascSite:has(.ascEditorialHome) .ascMenu{background:#202820;color:#edf1e8;border-color:#43513d}
+.ascSite .ascHero,.ascSite:has(.ascHero) .ascHero,.ascSite:has(.ascEditorialHome) .ascHero{background:radial-gradient(ellipse at 77% 47%,#344735,transparent 60%),#10130f!important}
+.ascSite .ascHero::before,.ascSite:has(.ascHero) .ascHero::before,.ascSite:has(.ascEditorialHome) .ascHero::before{background:linear-gradient(90deg,#10130f 0%,#10130ff0 28%,transparent 80%),linear-gradient(0deg,#10130f,transparent 27%)}
+.ascSite .ascDottedField{background-image:radial-gradient(circle,#b9cf9f55 .7px,transparent 1px)}
+.ascSite .ascGeometry #ascLine stop,.ascSite .ascGeometry #ascCore stop{stop-color:#b9cf9f}.ascSite .ascGeometry svg circle[stroke="#f1d692"]{stroke:#b9cf9f}.ascSite .ascGeometry svg circle[fill="#f1d692"]{fill:#b9cf9f}
+.ascSite .ascGeometry::before{background:repeating-conic-gradient(from 12deg,transparent 0 5deg,#b9cf9f30 5.25deg 5.5deg,transparent 5.7deg 11deg)}
+.ascSite .ascGeometry::after{border-color:#b9cf9f66}
+.ascSite .ascHero h1,.ascSite .ascSection h2,.ascSite .ascInnerHero h1,.ascSite .ascClosing h2,.ascSite .ascPerceptionContent h2,.ascSite .ascPlatformCopy h3,.ascSite .ascPlatformCopy h2,.ascSite .ascPrincipleCopy h3,.ascSite .ascPhilosophyIntro h2,.ascSite .ascPhilosophyManifesto p,.ascSite .ascFooter h3,.ascSite .ascFooter h4,.ascSite .ascCard h3,.ascSite .ascFeatureGrid article h2,.ascSite .ascFeatureNote h2{color:#edf1e8!important}
+.ascSite em,.ascSite .ascHero h1 em,.ascSite .ascSection h2 em,.ascSite .ascClosing h2 em{background:none;color:#b9cf9f!important;-webkit-text-fill-color:#b9cf9f}
+.ascSite .ascKicker,.ascSite .ascOverline,.ascSite .ascTextLink,.ascSite .ascPlatformAction,.ascSite .ascPlatformIndex,.ascSite .ascPrincipleNumber,.ascSite .ascAboutSections a,.ascSite .ascContactLink{color:#b9cf9f!important;border-color:#73856b}
+.ascSite .ascHeroIntro,.ascSite .ascSection p,.ascSite .ascInnerHero>p:not(.ascOverline),.ascSite .ascClosing>div>p:not(.ascOverline),.ascSite .ascPerceptionContent p:not(.ascOverline),.ascSite .ascPlatformCopy p,.ascSite .ascPrincipleCopy p,.ascSite .ascPhilosophyIntro p,.ascSite .ascFooter p,.ascSite .ascFooter a,.ascSite .ascCard p,.ascSite .ascFeatureGrid article p,.ascSite .ascFeatureNote p{color:#c2ccbd!important}
+.ascSite .ascSection,.ascSite .ascPerception,.ascSite .ascFooter,.ascSite .ascCombinedAbout,.ascSite:has(.ascHero) .ascSection,.ascSite:has(.ascEditorialHome) .ascSection,.ascSite:has(.ascEditorialHome) .ascPerception,.ascSite:has(.ascEditorialHome) .ascFooter{background:#10130f!important;border-color:#43513d}
+.ascSite .ascAlt.ascSection,.ascSite:has(.ascEditorialHome) .ascAlt.ascSection,.ascSite .ascEditorialPhilosophy{background:radial-gradient(ellipse at 95% 10%,#293b2b,transparent 60%),#171e18!important}
+.ascSite .ascClosing,.ascSite:has(.ascEditorialHome) .ascClosing,.ascSite:has(.ascHero) .ascClosing{background:radial-gradient(ellipse at 50% 100%,#293b2b,transparent 70%),#10130f!important;border-color:#43513d}
+.ascSite .ascPlatformInside,.ascSite:has(.ascEditorialHome) .ascPlatformInside,.ascSite .ascPlatformPanel1 .ascPlatformInside,.ascSite:has(.ascEditorialHome) .ascPlatformPanel1 .ascPlatformInside,.ascSite .ascPrincipleInside,.ascSite .ascPrinciplePanel1 .ascPrincipleInside,.ascSite .ascCard,.ascSite .ascFeatureGrid article{background:linear-gradient(125deg,#202820,#304031)!important;border-color:#43513d!important;color:#edf1e8!important}
+.ascSite .ascPlatformArt,.ascSite .ascPrincipleArt,.ascSite .ascStoryGeometry{filter:brightness(0) invert(.85);opacity:.7}
+.ascSite .ascButton,.ascSite .ascNavCta{background:#b9cf9f!important;color:#172117!important;border-color:#b9cf9f!important}
+.ascSite .ascButtonOutline,.ascSite:has(.ascEditorialHome) .ascButtonOutline,.ascSite .ascPerceptionTabs button,.ascSite .ascPerceptionArrows button,.ascSite:has(.ascEditorialHome) .ascPerceptionTabs button:not(.isSelected),.ascSite:has(.ascEditorialHome) .ascPerceptionArrows button{background:#202820!important;color:#edf1e8!important;border-color:#64765c!important}
+.ascSite .ascPerceptionTabs button.isSelected{background:#b9cf9f!important;color:#172117!important}
+.ascSite .ascPerceptionStage,.ascSite:has(.ascEditorialHome) .ascPerceptionStage{background:linear-gradient(125deg,#202820,#344735)!important;border-color:#64765c!important}
+.ascSite .ascPerceptionStage::after,.ascSite:has(.ascEditorialHome) .ascPerceptionStage::after{background:linear-gradient(90deg,#202820 5%,#202820ed 35%,#2028201a 100%)}
+.ascSite .ascPatternLayerA,.ascSite .ascPatternLayerB{filter:invert(1);opacity:.65}
+.ascSite .ascHeroFooter,.ascSite .ascFooterBottom,.ascSite .ascPerceptionTop>span{color:#aab6a6;border-color:#43513d}
+@media(max-width:760px){.ascSite .ascPerceptionStage::after,.ascSite:has(.ascEditorialHome) .ascPerceptionStage::after{background:linear-gradient(0deg,#202820 7%,#202820ed 44%,#20282033 100%)}}

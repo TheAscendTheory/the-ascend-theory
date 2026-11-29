@@ -1,0 +1,2 @@
+# Midnight Hub and editorial site
+Dark charcoal/olive website and Hub; standalone Media and Academy unchanged. Profile cards with banners, avatar, headline, organization/project logo slot and website, event date covers; real assets only where supplied, initials and geometry otherwise. Public data queries parallelized; initial map renders before data; CDN preconnects. No schema or permission changes. Mobile timing and production visual checks pending. Parent c4aba9f16a2e1ee391099a5dce890ba962c61e03.
