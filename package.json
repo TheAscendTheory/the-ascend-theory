@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "prebuild": "node scripts/check-app-continuity.cjs",
+    "prebuild": "node scripts/check-app-continuity.cjs && node scripts/generate-favicons.cjs",
     "check:apps": "node scripts/check-app-continuity.cjs"
   },
   "dependencies": {
