@@ -36,20 +36,21 @@ const heroSlides=[
 export default function Home(){
  const [active,setActive]=useState(0);
  const [paused,setPaused]=useState(false);
+ const [motionOverride,setMotionOverride]=useState(false);
  const [hovered,setHovered]=useState(false);
  const [visible,setVisible]=useState(true);
  const slide=heroSlides[active];
  const go=(step:number)=>{setPaused(true);setActive(i=>(i+step+heroSlides.length)%heroSlides.length);};
  const reduceMotion=useReducedMotion();
  useEffect(()=>{const sync=()=>setVisible(!document.hidden);sync();document.addEventListener("visibilitychange",sync);return()=>document.removeEventListener("visibilitychange",sync);},[]);
- useEffect(()=>{if(paused||hovered||!visible||reduceMotion)return;const timer=window.setInterval(()=>setActive(i=>(i+1)%heroSlides.length),8000);return()=>window.clearInterval(timer);},[paused,hovered,visible,reduceMotion]);
+ useEffect(()=>{if(paused||hovered||!visible||(reduceMotion&&!motionOverride))return;const timer=window.setInterval(()=>setActive(i=>(i+1)%heroSlides.length),8000);return()=>window.clearInterval(timer);},[paused,hovered,visible,reduceMotion,motionOverride]);
  const transition=(delay:number)=>({duration:reduceMotion?0:.85,delay:reduceMotion?0:delay});
  return <main className="ascEditorialPage ascEditorialHome">
   <section className="ascHero">
    <div className="ascDottedField" aria-hidden="true"/>
    <SacredGeometry/>
    <div className="ascHeroContent">
-    <div role="region" aria-roledescription="carousel" aria-label="The Ascenders mission" id="what-is-ascenders" onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} onFocusCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node))setPaused(true);}} onKeyDown={e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();go(e.key==="ArrowRight"?1:-1);}}}>
+    <div role="region" aria-roledescription="carousel" aria-label="The Ascenders mission" id="what-is-ascenders" onPointerEnter={e=>{if(e.pointerType==="mouse")setHovered(true);}} onPointerLeave={()=>setHovered(false)} onFocusCapture={e=>{if(e.target.matches(":focus-visible")&&!e.currentTarget.contains(e.relatedTarget as Node))setPaused(true);}} onKeyDown={e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();go(e.key==="ArrowRight"?1:-1);}}}>
      <AnimatePresence mode="wait" initial={false}>
       <motion.div key={active} initial={{opacity:0,x:reduceMotion?0:20}} animate={{opacity:1,x:0}} exit={{opacity:0,x:reduceMotion?0:-20}} transition={{duration:reduceMotion?0:.28}} drag="x" dragConstraints={{left:0,right:0}} dragElastic={.12} onDragEnd={(_,info)=>{if(Math.abs(info.offset.x)>45)go(info.offset.x<0?1:-1);}} style={{touchAction:"pan-y",minHeight:"clamp(260px,32vw,390px)",display:"flex",flexDirection:"column",justifyContent:"center"}} aria-live={paused?"polite":"off"} role="group" aria-roledescription="slide" aria-label={`${active+1} of ${heroSlides.length}`}>
        <div style={{display:"flex",alignItems:"center",gap:14}}>{slide.Icon?<slide.Icon size={42} strokeWidth={1.3} aria-hidden="true"/>:<Image src="/logo.PNG" alt="" width={58} height={58} style={{objectFit:"contain",filter:"drop-shadow(0 0 14px #e2b95e70)"}}/>}<p className="ascKicker">{slide.label}</p></div>
@@ -61,7 +62,7 @@ export default function Home(){
       <button type="button" aria-label="Previous slide" onClick={()=>go(-1)} style={{border:"1px solid currentColor",borderRadius:"50%",width:38,height:38,background:"transparent",color:"inherit",cursor:"pointer"}}>←</button>
       {heroSlides.map((item,i)=><button key={item.label} type="button" aria-label={`Go to slide ${i+1}: ${item.lead}`} aria-current={i===active?"true":undefined} onClick={()=>{setPaused(true);setActive(i);}} style={{padding:8,background:"transparent",border:0,color:"inherit",cursor:"pointer"}}><span style={{display:"block",width:i===active?24:8,height:3,borderRadius:3,background:"currentColor",opacity:i===active?1:.4}}/></button>)}
       <button type="button" aria-label="Next slide" onClick={()=>go(1)} style={{border:"1px solid currentColor",borderRadius:"50%",width:38,height:38,background:"transparent",color:"inherit",cursor:"pointer"}}>→</button>
-      <button type="button" aria-label={paused?"Play slideshow":"Pause slideshow"} onClick={()=>setPaused(p=>!p)} style={{border:"1px solid currentColor",borderRadius:"50%",width:38,height:38,background:"transparent",color:"inherit",cursor:"pointer",flexShrink:0}}>{paused?"▶":"Ⅱ"}</button><span style={{fontSize:12,opacity:.65,marginLeft:4}}>{String(active+1).padStart(2,"0")} / 05</span>
+      <button type="button" aria-label={paused||(reduceMotion&&!motionOverride)?"Play slideshow":"Pause slideshow"} onClick={()=>{if(paused||(reduceMotion&&!motionOverride)){setMotionOverride(true);setPaused(false);}else setPaused(true);}} style={{border:"1px solid currentColor",borderRadius:"50%",width:38,height:38,background:"transparent",color:"inherit",cursor:"pointer",flexShrink:0}}>{paused||(reduceMotion&&!motionOverride)?"▶":"Ⅱ"}</button><span style={{fontSize:12,opacity:.65,marginLeft:4}}>{String(active+1).padStart(2,"0")} / 05</span>
      </div>
     </div>
     <motion.div className="ascActions" initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={transition(.45)}>
