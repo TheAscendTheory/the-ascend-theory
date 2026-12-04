@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, ArrowRight, Globe2, BookOpen, Clapperboard, Sprout, Wheat, Network, ShoppingBag } from "lucide-react";
+import { ArrowUpRight, ArrowRight, Globe2, BookOpen, Clapperboard, Sprout, Wheat, Network, ShoppingBag, ChevronLeft, ChevronRight, Play, Pause } from "lucide-react";
 import PerceptionSequence from "./components/PerceptionSequence";
 import PlatformArt from "./components/PlatformArt";
 
@@ -60,10 +60,10 @@ export default function Home(){
       </motion.div>
      </AnimatePresence>
      <div style={{display:"flex",alignItems:"center",gap:5,flexWrap:"wrap",margin:"12px 0 20px"}}>
-      <button type="button" aria-label="Previous slide" onClick={()=>go(-1)} style={{border:"1px solid currentColor",borderRadius:"50%",width:38,height:38,background:"transparent",color:"inherit",cursor:"pointer"}}>←</button>
+      <button type="button" aria-label="Previous slide" onClick={()=>go(-1)} style={{border:"1px solid currentColor",borderRadius:"50%",width:38,height:38,background:"transparent",color:"inherit",cursor:"pointer",display:"inline-grid",placeItems:"center"}}><ChevronLeft size={19} strokeWidth={1.5} aria-hidden="true"/></button>
       {heroSlides.map((item,i)=><button key={item.label} type="button" aria-label={`Go to slide ${i+1}: ${item.lead}`} aria-current={i===active?"true":undefined} onClick={()=>{setPaused(true);setActive(i);}} style={{padding:8,background:"transparent",border:0,color:"inherit",cursor:"pointer"}}><span style={{display:"block",width:i===active?24:8,height:3,borderRadius:3,background:"currentColor",opacity:i===active?1:.4}}/></button>)}
-      <button type="button" aria-label="Next slide" onClick={()=>go(1)} style={{border:"1px solid currentColor",borderRadius:"50%",width:38,height:38,background:"transparent",color:"inherit",cursor:"pointer"}}>→</button>
-      <button type="button" aria-label={paused||(reduceMotion&&!motionOverride)?"Play slideshow":"Pause slideshow"} onClick={()=>{if(paused||(reduceMotion&&!motionOverride)){setMotionOverride(true);setPaused(false);}else setPaused(true);}} style={{border:"1px solid currentColor",borderRadius:"50%",width:38,height:38,background:"transparent",color:"inherit",cursor:"pointer",flexShrink:0}}>{paused||(reduceMotion&&!motionOverride)?"▶":"Ⅱ"}</button><span style={{fontSize:12,opacity:.65,marginLeft:4}}>{String(active+1).padStart(2,"0")} / {String(heroSlides.length).padStart(2,"0")}</span>
+      <button type="button" aria-label="Next slide" onClick={()=>go(1)} style={{border:"1px solid currentColor",borderRadius:"50%",width:38,height:38,background:"transparent",color:"inherit",cursor:"pointer",display:"inline-grid",placeItems:"center"}}><ChevronRight size={19} strokeWidth={1.5} aria-hidden="true"/></button>
+      <button type="button" aria-label={paused||(reduceMotion&&!motionOverride)?"Play slideshow":"Pause slideshow"} onClick={()=>{if(paused||(reduceMotion&&!motionOverride)){setMotionOverride(true);setPaused(false);}else setPaused(true);}} style={{border:"1px solid currentColor",borderRadius:"50%",width:38,height:38,background:"transparent",color:"inherit",cursor:"pointer",flexShrink:0,display:"inline-grid",placeItems:"center"}}>{paused||(reduceMotion&&!motionOverride)?<Play size={16} strokeWidth={1.5} aria-hidden="true"/>:<Pause size={16} strokeWidth={1.5} aria-hidden="true"/>}</button><span style={{fontSize:12,opacity:.65,marginLeft:4}}>{String(active+1).padStart(2,"0")} / {String(heroSlides.length).padStart(2,"0")}</span>
      </div>
     </div>
     <motion.div className="ascActions" initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={transition(.45)}>
