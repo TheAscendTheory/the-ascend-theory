@@ -46,6 +46,23 @@ export default function Home(){
    </div>
    <div className="ascHeroFooter"><span>THE ASCENDERS CLUB</span><span>CONNECT / COLLABORATE / CULTIVATE</span><span>ONE WORLD · MANY PATHS</span></div>
   </section>
+  <section className="ascWrap ascSection ascSplit ascEditorialSplit" id="what-is-ascenders">
+   <div><p className="ascOverline">WHAT IS ASCENDERS?</p><h2>Cultivating a <em>regenerative civilization.</em></h2></div>
+   <div><p>The Ascenders Club is a global movement dedicated to cultivating a regenerative civilization through connectivity, oneness and regeneration. We bring people, knowledge and disciplines together to address the interconnected challenges of climate, hunger and isolation.</p><p>We believe human advancement should be measured not only by technological and economic progress, but by our ability to coexist, collaborate and flourish in accordance with nature.</p></div>
+  </section>
+  <section className="ascAlt ascSection" aria-labelledby="global-challenges">
+   <div className="ascWrap"><div className="ascHeading"><div><p className="ascOverline">NO MAN LEFT BEHIND</p><h2 id="global-challenges">Three global challenges. <em>One interconnected solution.</em></h2></div></div>
+    <div className="ascPlatformPanels">
+     <article className="ascPlatformPanel ascPlatformPanel0"><div className="ascPlatformInside"><div className="ascPlatformCopy"><span className="ascPlatformIndex">01 / 03</span><h3>Climate</h3><p>Restore ecosystems through regenerative agriculture, biodiversity and responsible land management.</p></div><PlatformArt kind={0}/></div></article>
+     <article className="ascPlatformPanel ascPlatformPanel1"><div className="ascPlatformInside"><div className="ascPlatformCopy"><span className="ascPlatformIndex">02 / 03</span><h3>Hunger</h3><p>Support communities in building self-reliant food systems, sharing practical knowledge and developing resilient local economies.</p></div><PlatformArt kind={1}/></div></article>
+     <article className="ascPlatformPanel ascPlatformPanel2"><div className="ascPlatformInside"><div className="ascPlatformCopy"><span className="ascPlatformIndex">03 / 03</span><h3>Isolation</h3><p>Break down geographical and collaborative barriers so people, organizations and changemakers can work together across borders.</p></div><PlatformArt kind={2}/></div></article>
+    </div>
+   </div>
+  </section>
+  <section className="ascWrap ascSection ascSplit ascEditorialSplit">
+   <div><p className="ascOverline">ONE MOVEMENT / TWO DIMENSIONS</p><h2>Beyond borders. <em>Rooted in nature.</em></h2></div>
+   <div><p><strong>Digital presence.</strong> Our Hub, Academy and Media platforms connect people, education, creativity and international collaboration.</p><p><strong>Physical presence.</strong> Our vision is to translate collective knowledge into regenerative farms, educational spaces, community initiatives and ecosystem restoration projects. Commercial activities, including our Shop, are intended to help sustain this wider mission.</p><p>Connectivity. Oneness. Regeneration. We are Ascenders.</p></div>
+  </section>
   <section className="ascWrap ascSection ascSplit ascEditorialSplit">
    <div><p className="ascOverline">THE UNDERLYING PRINCIPLE</p><h2>Everything is<br/><em>connected.</em></h2></div>
    <div><p>Growth is not an isolated act. It emerges through relationships between people, ideas, communities and the living world.</p><p>We bring together changemakers across disciplines and borders, from emerging local initiatives to established organizations. Different paths, shared possibility.</p><Link className="ascTextLink" href="/about#our-philosophy">Our philosophy <ArrowUpRight size={16} style={{verticalAlign:"middle",marginLeft:8}}/></Link></div>
