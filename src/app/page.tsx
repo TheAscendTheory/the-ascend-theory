@@ -2,7 +2,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, ArrowRight, Globe2, BookOpen, Clapperboard } from "lucide-react";
+import { ArrowUpRight, ArrowRight, Globe2, BookOpen, Clapperboard, Sprout, Wheat, Network } from "lucide-react";
 import PerceptionSequence from "./components/PerceptionSequence";
 import PlatformArt from "./components/PlatformArt";
 
@@ -46,34 +46,26 @@ export default function Home(){
    </div>
    <div className="ascHeroFooter"><span>THE ASCENDERS CLUB</span><span>CONNECT / COLLABORATE / CULTIVATE</span><span>ONE WORLD · MANY PATHS</span></div>
   </section>
-  <section className="ascWrap ascSection ascSplit ascEditorialSplit" id="what-is-ascenders">
-   <div><p className="ascOverline">WHAT IS ASCENDERS?</p><h2>Cultivating a <em>regenerative civilization.</em></h2></div>
-   <div><p>We unite people and organizations across disciplines to turn shared knowledge into practical solutions for people and planet.</p></div>
-  </section>
-  <section className="ascAlt ascSection" aria-labelledby="global-challenges">
-   <div className="ascWrap"><div className="ascHeading"><div><p className="ascOverline">NO MAN LEFT BEHIND</p><h2 id="global-challenges">Three global challenges. <em>One interconnected solution.</em></h2></div></div>
-    <div className="ascPlatformPanels">
-     <article className="ascPlatformPanel ascPlatformPanel0"><div className="ascPlatformInside"><div className="ascPlatformCopy"><span className="ascPlatformIndex">01 / 03</span><h3>Climate</h3><p>Restore living ecosystems through regenerative agriculture, healthy soils and biodiversity.</p></div><PlatformArt kind={0}/></div></article>
-     <article className="ascPlatformPanel ascPlatformPanel1"><div className="ascPlatformInside"><div className="ascPlatformCopy"><span className="ascPlatformIndex">02 / 03</span><h3>Hunger</h3><p>Help communities grow their own food, share skills and build resilient local economies.</p></div><PlatformArt kind={1}/></div></article>
-     <article className="ascPlatformPanel ascPlatformPanel2"><div className="ascPlatformInside"><div className="ascPlatformCopy"><span className="ascPlatformIndex">03 / 03</span><h3>Isolation</h3><p>Connect changemakers across borders so ideas, resources and initiatives can flourish together.</p></div><PlatformArt kind={2}/></div></article>
-    </div>
-   </div>
-  </section>
-  <section className="ascWrap ascSection ascSplit ascEditorialSplit">
-   <div><p className="ascOverline">ONE MOVEMENT / TWO DIMENSIONS</p><h2>Beyond borders. <em>Rooted in nature.</em></h2></div>
-   <div><p><strong>Digital presence.</strong> Connect, learn and create together through our global platforms.</p><p><strong>Physical presence.</strong> Build towards regenerative farms, community food systems and educational spaces. Our commercial activities help support this vision.</p></div>
-  </section>
-  <section className="ascWrap ascSection ascSplit ascEditorialSplit">
-   <div><p className="ascOverline">THE UNDERLYING PRINCIPLE</p><h2>Everything is<br/><em>connected.</em></h2></div>
-   <div><p>The health of our communities and the health of our planet are inseparable. Our philosophy begins with this understanding.</p><Link className="ascTextLink" href="/about#our-philosophy">Our philosophy <ArrowUpRight size={16} style={{verticalAlign:"middle",marginLeft:8}}/></Link></div>
-  </section>
-  <section className="ascAlt ascSection">
+  <section className="ascAlt ascSection" id="platforms" style={{paddingBlock:"clamp(32px,5vw,64px)"}}>
    <div className="ascWrap"><div className="ascHeading"><div><p className="ascOverline">ONE COMMUNITY / THREE EXPERIENCES</p><h2>A universe of <em>possibility.</em></h2></div><p>Three interconnected experiences bring people, knowledge and stories together. Discover one interest and encounter a world beyond it.</p></div>
     <div className="ascPlatformPanels">{platforms.map(({number,name,label,description,href,Icon},i)=><article className={"ascPlatformPanel ascPlatformPanel"+i} key={name}><Link className="ascPlatformInside" href={["/hub","/academy","/media"].includes(href)?("https://"+href.slice(1)+".theascendersclub.com/"):href} target="_blank" rel="noopener noreferrer"><div className="ascPlatformCopy"><span className="ascPlatformIndex">{number} / 03 <Icon size={16} strokeWidth={1.4}/></span><span className="ascOverline">{label}</span><h3>{name}</h3><p>{description}</p><span className="ascPlatformAction">Explore platform <ArrowUpRight size={17}/></span></div><PlatformArt kind={i}/></Link></article>)}</div>
    </div>
   </section>
+  <section className="ascWrap" id="what-is-ascenders" style={{paddingBlock:"clamp(32px,5vw,64px)"}}>
+   <p className="ascOverline">NO MAN LEFT BEHIND</p>
+   <h2 style={{fontSize:"clamp(1.9rem,4vw,3.4rem)",lineHeight:1.12,margin:"12px 0 24px"}}>Three global challenges. <em>One interconnected solution.</em></h2>
+   <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%, 220px),1fr))",gap:"0 28px",borderTop:"1px solid #81957b55"}}>
+    {[
+     {title:"Climate",Icon:Sprout,copy:"Restore living ecosystems through regenerative agriculture, healthy soils and biodiversity."},
+     {title:"Hunger",Icon:Wheat,copy:"Help communities grow their own food, share skills and build resilient local economies."},
+     {title:"Isolation",Icon:Network,copy:"Connect changemakers across borders so ideas, resources and initiatives can flourish together."}
+    ].map(({title,Icon,copy})=><article key={title} style={{display:"grid",gridTemplateColumns:"48px 1fr",gap:14,alignItems:"start",padding:"20px 0",borderBottom:"1px solid #81957b55"}}><div aria-hidden="true" style={{width:48,height:48,display:"grid",placeItems:"center",border:"1px solid #a9c49a66",borderRadius:"50%",color:"#b6cfa6"}}><Icon size={26} strokeWidth={1.4}/></div><div><h3 style={{fontSize:"1.45rem",margin:"0 0 6px"}}>{title}</h3><p style={{fontSize:"1rem",lineHeight:1.5,margin:0}}>{copy}</p></div></article>)}
+   </div>
+   <p style={{margin:"22px 0 10px",lineHeight:1.6}}>One movement, two dimensions: digital platforms connect people and knowledge; our physical vision brings that collaboration into regenerative farms, community food systems and educational spaces.</p>
+   <Link className="ascTextLink" href="/about#our-philosophy">Our story &amp; philosophy <ArrowUpRight size={16} style={{verticalAlign:"middle",marginLeft:8}}/></Link>
+  </section>
   <PerceptionSequence/>
-  <section className="ascWrap ascSection ascSplit ascEditorialSplit"><div><p className="ascOverline">BEYOND DISCIPLINES / BEYOND BORDERS</p><h2>For those who <em>create change.</em></h2></div><div><p>Community builders, artists, scientists, educators, entrepreneurs, and stewards of nature. This is a place for individuals and organizations united not by prestige, but by purpose.</p><Link className="ascButton" href="/contact">Collaborate with us <ArrowUpRight aria-hidden="true"/></Link></div></section>
+  <section className="ascWrap ascSection ascSplit ascEditorialSplit" style={{paddingBlock:"clamp(28px,4vw,48px)"}}><div><p className="ascOverline">BEYOND DISCIPLINES / BEYOND BORDERS</p><h2>For those who <em>create change.</em></h2></div><div><p>Community builders, artists, scientists, educators, entrepreneurs, and stewards of nature. This is a place for individuals and organizations united not by prestige, but by purpose.</p><Link className="ascButton" href="/contact">Collaborate with us <ArrowUpRight aria-hidden="true"/></Link></div></section>
   <section className="ascClosing"><div className="ascWrap"><p className="ascOverline">THE FUTURE IS COLLECTIVE</p><h2>Become part of<br/><em>what comes next.</em></h2><p>Bring your knowledge, your creativity or your initiative. There is a place for you in what we are building.</p><Link className="ascButton" href="https://hub.theascendersclub.com/" target="_blank" rel="noopener noreferrer">Discover Ascenders Hub <ArrowUpRight aria-hidden="true"/></Link></div></section>
  </main>;
 }
