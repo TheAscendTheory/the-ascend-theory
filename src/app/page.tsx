@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, ArrowRight, Globe2, BookOpen, Clapperboard, Sprout, Wheat, Network } from "lucide-react";
+import { ArrowUpRight, ArrowRight, Globe2, BookOpen, Clapperboard, Sprout, Wheat, Network, ShoppingBag } from "lucide-react";
 import PerceptionSequence from "./components/PerceptionSequence";
 import PlatformArt from "./components/PlatformArt";
 
@@ -31,7 +31,8 @@ const heroSlides=[
  {label:"01 / CLIMATE",lead:"RESTORE",accent:"the land.",copy:"Regenerative agriculture, healthy soils and biodiversity can help restore living ecosystems.",Icon:Sprout},
  {label:"02 / HUNGER",lead:"NOURISH",accent:"communities.",copy:"Help communities grow their own food, share practical knowledge and build resilient local economies.",Icon:Wheat},
  {label:"03 / ISOLATION",lead:"CONNECT",accent:"beyond borders.",copy:"Bring changemakers together across geographical and collaborative barriers. Share ideas, resources and initiatives.",Icon:Network},
- {label:"NO MAN LEFT BEHIND",lead:"ONE MOVEMENT",accent:"two dimensions.",copy:"Digital platforms connect people and knowledge. Our physical vision brings collaboration into regenerative farms, community food systems and educational spaces."}
+ {label:"NO MAN LEFT BEHIND",lead:"ONE MOVEMENT",accent:"two dimensions.",copy:"Digital platforms connect people and knowledge. Our physical vision brings collaboration into regenerative farms, community food systems and educational spaces."},
+ {label:"ASCENDERS APPAREL / SHOP",lead:"DARE TO",accent:"change the world.",copy:"People. Place. Planet. Discover the Ascenders Apparel collection and support the movement.",Icon:ShoppingBag,shop:true}
 ];
 export default function Home(){
  const [active,setActive]=useState(0);
@@ -62,11 +63,11 @@ export default function Home(){
       <button type="button" aria-label="Previous slide" onClick={()=>go(-1)} style={{border:"1px solid currentColor",borderRadius:"50%",width:38,height:38,background:"transparent",color:"inherit",cursor:"pointer"}}>←</button>
       {heroSlides.map((item,i)=><button key={item.label} type="button" aria-label={`Go to slide ${i+1}: ${item.lead}`} aria-current={i===active?"true":undefined} onClick={()=>{setPaused(true);setActive(i);}} style={{padding:8,background:"transparent",border:0,color:"inherit",cursor:"pointer"}}><span style={{display:"block",width:i===active?24:8,height:3,borderRadius:3,background:"currentColor",opacity:i===active?1:.4}}/></button>)}
       <button type="button" aria-label="Next slide" onClick={()=>go(1)} style={{border:"1px solid currentColor",borderRadius:"50%",width:38,height:38,background:"transparent",color:"inherit",cursor:"pointer"}}>→</button>
-      <button type="button" aria-label={paused||(reduceMotion&&!motionOverride)?"Play slideshow":"Pause slideshow"} onClick={()=>{if(paused||(reduceMotion&&!motionOverride)){setMotionOverride(true);setPaused(false);}else setPaused(true);}} style={{border:"1px solid currentColor",borderRadius:"50%",width:38,height:38,background:"transparent",color:"inherit",cursor:"pointer",flexShrink:0}}>{paused||(reduceMotion&&!motionOverride)?"▶":"Ⅱ"}</button><span style={{fontSize:12,opacity:.65,marginLeft:4}}>{String(active+1).padStart(2,"0")} / 05</span>
+      <button type="button" aria-label={paused||(reduceMotion&&!motionOverride)?"Play slideshow":"Pause slideshow"} onClick={()=>{if(paused||(reduceMotion&&!motionOverride)){setMotionOverride(true);setPaused(false);}else setPaused(true);}} style={{border:"1px solid currentColor",borderRadius:"50%",width:38,height:38,background:"transparent",color:"inherit",cursor:"pointer",flexShrink:0}}>{paused||(reduceMotion&&!motionOverride)?"▶":"Ⅱ"}</button><span style={{fontSize:12,opacity:.65,marginLeft:4}}>{String(active+1).padStart(2,"0")} / {String(heroSlides.length).padStart(2,"0")}</span>
      </div>
     </div>
     <motion.div className="ascActions" initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={transition(.45)}>
-     <Link className="ascButton" href="https://hub.theascendersclub.com/" target="_blank" rel="noopener noreferrer">Explore Ascenders Hub <ArrowUpRight aria-hidden="true"/></Link>
+     {"shop" in slide && slide.shop?<Link className="ascButton" href="https://shop.theascendersclub.com/" target="_blank" rel="noopener noreferrer">Shop the collection <ArrowUpRight aria-hidden="true"/></Link>:<Link className="ascButton" href="https://hub.theascendersclub.com/" target="_blank" rel="noopener noreferrer">Explore Ascenders Hub <ArrowUpRight aria-hidden="true"/></Link>}
      <Link className="ascButton ascButtonOutline" href="/about#our-philosophy">Discover our philosophy <ArrowRight aria-hidden="true"/></Link>
     </motion.div>
    </div>
