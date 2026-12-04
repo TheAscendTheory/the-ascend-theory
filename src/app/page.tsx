@@ -38,7 +38,7 @@ export default function Home(){
      <p className="ascKicker">THE ASCENDERS CLUB <span style={{opacity:.48}}> / </span> A GLOBAL COLLECTIVE</p>
     </motion.div>
     <motion.h1 initial={{opacity:0,y:34}} animate={{opacity:1,y:0}} transition={transition(.12)}>WE RISE<br/><em>together.</em></motion.h1>
-    <motion.p className="ascHeroIntro" initial={{opacity:0,y:25}} animate={{opacity:1,y:0}} transition={transition(.3)}>An international collective connecting changemakers, knowledge and initiatives to cultivate a more connected, flourishing future.</motion.p>
+    <motion.p className="ascHeroIntro" initial={{opacity:0,y:25}} animate={{opacity:1,y:0}} transition={transition(.3)}>A global movement cultivating a regenerative civilization. Together, we can restore the land, nourish communities and connect humanity beyond borders.</motion.p>
     <motion.div className="ascActions" initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={transition(.45)}>
      <Link className="ascButton" href="https://hub.theascendersclub.com/" target="_blank" rel="noopener noreferrer">Explore Ascenders Hub <ArrowUpRight aria-hidden="true"/></Link>
      <Link className="ascButton ascButtonOutline" href="/about#our-philosophy">Discover our philosophy <ArrowRight aria-hidden="true"/></Link>
@@ -46,9 +46,26 @@ export default function Home(){
    </div>
    <div className="ascHeroFooter"><span>THE ASCENDERS CLUB</span><span>CONNECT / COLLABORATE / CULTIVATE</span><span>ONE WORLD · MANY PATHS</span></div>
   </section>
+  <section className="ascWrap ascSection ascSplit ascEditorialSplit" id="what-is-ascenders">
+   <div><p className="ascOverline">WHAT IS ASCENDERS?</p><h2>Cultivating a <em>regenerative civilization.</em></h2></div>
+   <div><p>We unite people and organizations across disciplines to turn shared knowledge into practical solutions for people and planet.</p></div>
+  </section>
+  <section className="ascAlt ascSection" aria-labelledby="global-challenges">
+   <div className="ascWrap"><div className="ascHeading"><div><p className="ascOverline">NO MAN LEFT BEHIND</p><h2 id="global-challenges">Three global challenges. <em>One interconnected solution.</em></h2></div></div>
+    <div className="ascPlatformPanels">
+     <article className="ascPlatformPanel ascPlatformPanel0"><div className="ascPlatformInside"><div className="ascPlatformCopy"><span className="ascPlatformIndex">01 / 03</span><h3>Climate</h3><p>Restore living ecosystems through regenerative agriculture, healthy soils and biodiversity.</p></div><PlatformArt kind={0}/></div></article>
+     <article className="ascPlatformPanel ascPlatformPanel1"><div className="ascPlatformInside"><div className="ascPlatformCopy"><span className="ascPlatformIndex">02 / 03</span><h3>Hunger</h3><p>Help communities grow their own food, share skills and build resilient local economies.</p></div><PlatformArt kind={1}/></div></article>
+     <article className="ascPlatformPanel ascPlatformPanel2"><div className="ascPlatformInside"><div className="ascPlatformCopy"><span className="ascPlatformIndex">03 / 03</span><h3>Isolation</h3><p>Connect changemakers across borders so ideas, resources and initiatives can flourish together.</p></div><PlatformArt kind={2}/></div></article>
+    </div>
+   </div>
+  </section>
+  <section className="ascWrap ascSection ascSplit ascEditorialSplit">
+   <div><p className="ascOverline">ONE MOVEMENT / TWO DIMENSIONS</p><h2>Beyond borders. <em>Rooted in nature.</em></h2></div>
+   <div><p><strong>Digital presence.</strong> Connect, learn and create together through our global platforms.</p><p><strong>Physical presence.</strong> Build towards regenerative farms, community food systems and educational spaces. Our commercial activities help support this vision.</p></div>
+  </section>
   <section className="ascWrap ascSection ascSplit ascEditorialSplit">
    <div><p className="ascOverline">THE UNDERLYING PRINCIPLE</p><h2>Everything is<br/><em>connected.</em></h2></div>
-   <div><p>Growth is not an isolated act. It emerges through relationships between people, ideas, communities and the living world.</p><p>We bring together changemakers across disciplines and borders, from emerging local initiatives to established organizations. Different paths, shared possibility.</p><Link className="ascTextLink" href="/about#our-philosophy">Our philosophy <ArrowUpRight size={16} style={{verticalAlign:"middle",marginLeft:8}}/></Link></div>
+   <div><p>The health of our communities and the health of our planet are inseparable. Our philosophy begins with this understanding.</p><Link className="ascTextLink" href="/about#our-philosophy">Our philosophy <ArrowUpRight size={16} style={{verticalAlign:"middle",marginLeft:8}}/></Link></div>
   </section>
   <section className="ascAlt ascSection">
    <div className="ascWrap"><div className="ascHeading"><div><p className="ascOverline">ONE COMMUNITY / THREE EXPERIENCES</p><h2>A universe of <em>possibility.</em></h2></div><p>Three interconnected experiences bring people, knowledge and stories together. Discover one interest and encounter a world beyond it.</p></div>
@@ -57,6 +74,6 @@ export default function Home(){
   </section>
   <PerceptionSequence/>
   <section className="ascWrap ascSection ascSplit ascEditorialSplit"><div><p className="ascOverline">BEYOND DISCIPLINES / BEYOND BORDERS</p><h2>For those who <em>create change.</em></h2></div><div><p>Community builders, artists, scientists, educators, entrepreneurs, and stewards of nature. This is a place for individuals and organizations united not by prestige, but by purpose.</p><Link className="ascButton" href="/contact">Collaborate with us <ArrowUpRight aria-hidden="true"/></Link></div></section>
-  <section className="ascClosing"><div className="ascWrap"><p className="ascOverline">THE FUTURE IS COLLECTIVE</p><h2>Become part of<br/><em>what comes next.</em></h2><p>Discover what becomes possible when we move together.</p><Link className="ascButton" href="https://hub.theascendersclub.com/" target="_blank" rel="noopener noreferrer">Discover Ascenders Hub <ArrowUpRight aria-hidden="true"/></Link></div></section>
+  <section className="ascClosing"><div className="ascWrap"><p className="ascOverline">THE FUTURE IS COLLECTIVE</p><h2>Become part of<br/><em>what comes next.</em></h2><p>Bring your knowledge, your creativity or your initiative. There is a place for you in what we are building.</p><Link className="ascButton" href="https://hub.theascendersclub.com/" target="_blank" rel="noopener noreferrer">Discover Ascenders Hub <ArrowUpRight aria-hidden="true"/></Link></div></section>
  </main>;
 }
