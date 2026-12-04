@@ -79,7 +79,7 @@ export default function Home(){
    </div>
   </section>
   <PerceptionSequence/>
-  <section className="ascWrap ascSection ascSplit ascEditorialSplit" style={{paddingBlock:"clamp(28px,4vw,48px)"}}><div><p className="ascOverline">BEYOND DISCIPLINES / BEYOND BORDERS</p><h2>For those who <em>create change.</em></h2></div><div><p>Community builders, artists, scientists, educators, entrepreneurs, and stewards of nature. This is a place for individuals and organizations united not by prestige, but by purpose.</p><Link className="ascButton" href="/contact">Collaborate with us <ArrowUpRight aria-hidden="true"/></Link></div></section>
+  <section className="ascWrap ascSection ascSplit ascEditorialSplit" style={{paddingBlock:"clamp(28px,4vw,48px)",rowGap:16,height:"auto",minHeight:0,gridTemplateRows:"auto",alignContent:"start",overflow:"visible"}}><div><p className="ascOverline">BEYOND DISCIPLINES / BEYOND BORDERS</p><h2>For those who <em>create change.</em></h2></div><div><p>Community builders, artists, scientists, educators, entrepreneurs, and stewards of nature. This is a place for individuals and organizations united not by prestige, but by purpose.</p><Link className="ascButton" href="/contact">Collaborate with us <ArrowUpRight aria-hidden="true"/></Link></div></section>
   <section className="ascClosing"><div className="ascWrap"><p className="ascOverline">THE FUTURE IS COLLECTIVE</p><h2>Become part of<br/><em>what comes next.</em></h2><p>Bring your knowledge, your creativity or your initiative. There is a place for you in what we are building.</p><Link className="ascButton" href="https://hub.theascendersclub.com/" target="_blank" rel="noopener noreferrer">Discover Ascenders Hub <ArrowUpRight aria-hidden="true"/></Link></div></section>
  </main>;
 }
