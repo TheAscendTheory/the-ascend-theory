@@ -1,8 +1,9 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, ArrowRight, Globe2, BookOpen, Clapperboard } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, ArrowRight, Globe2, BookOpen, Clapperboard, Sprout, Wheat, Network, ShoppingBag } from "lucide-react";
 import PerceptionSequence from "./components/PerceptionSequence";
 import PlatformArt from "./components/PlatformArt";
 
@@ -25,55 +26,60 @@ function SacredGeometry(){
  <circle cx="400" cy="400" r="10" stroke="#f1d692" strokeWidth="1.5"/><circle cx="400" cy="400" r="3" fill="#f1d692" className="ascPulse"/>
  </svg></div>
 }
+const heroSlides=[
+ {label:"THE ASCENDERS CLUB / A GLOBAL COLLECTIVE",lead:"WE RISE",accent:"together.",copy:"A global movement cultivating a regenerative civilization. Restore the land, nourish communities and connect humanity beyond borders."},
+ {label:"01 / CLIMATE",lead:"RESTORE",accent:"the land.",copy:"Regenerative agriculture, healthy soils and biodiversity can help restore living ecosystems.",Icon:Sprout},
+ {label:"02 / HUNGER",lead:"NOURISH",accent:"communities.",copy:"Help communities grow their own food, share practical knowledge and build resilient local economies.",Icon:Wheat},
+ {label:"03 / ISOLATION",lead:"CONNECT",accent:"beyond borders.",copy:"Bring changemakers together across geographical and collaborative barriers. Share ideas, resources and initiatives.",Icon:Network},
+ {label:"NO MAN LEFT BEHIND",lead:"ONE MOVEMENT",accent:"two dimensions.",copy:"Digital platforms connect people and knowledge. Our physical vision brings collaboration into regenerative farms, community food systems and educational spaces."},
+ {label:"ASCENDERS APPAREL / SHOP",lead:"DARE TO",accent:"change the world.",copy:"People. Place. Planet. Discover the Ascenders Apparel collection and support the movement.",Icon:ShoppingBag,shop:true}
+];
 export default function Home(){
+ const [active,setActive]=useState(0);
+ const [paused,setPaused]=useState(false);
+ const [motionOverride,setMotionOverride]=useState(false);
+ const [hovered,setHovered]=useState(false);
+ const [visible,setVisible]=useState(true);
+ const slide=heroSlides[active];
+ const go=(step:number)=>{setPaused(true);setActive(i=>(i+step+heroSlides.length)%heroSlides.length);};
  const reduceMotion=useReducedMotion();
+ useEffect(()=>{const sync=()=>setVisible(!document.hidden);sync();document.addEventListener("visibilitychange",sync);return()=>document.removeEventListener("visibilitychange",sync);},[]);
+ useEffect(()=>{if(paused||hovered||!visible||(reduceMotion&&!motionOverride))return;const timer=window.setInterval(()=>setActive(i=>(i+1)%heroSlides.length),8000);return()=>window.clearInterval(timer);},[paused,hovered,visible,reduceMotion,motionOverride]);
  const transition=(delay:number)=>({duration:reduceMotion?0:.85,delay:reduceMotion?0:delay});
  return <main className="ascEditorialPage ascEditorialHome">
   <section className="ascHero">
    <div className="ascDottedField" aria-hidden="true"/>
    <SacredGeometry/>
    <div className="ascHeroContent">
-    <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={transition(0)} style={{display:"flex",alignItems:"center",gap:14}}>
-     <Image src="/logo.PNG" alt="" width={58} height={58} style={{objectFit:"contain",filter:"drop-shadow(0 0 14px #e2b95e70)"}}/>
-     <p className="ascKicker">THE ASCENDERS CLUB <span style={{opacity:.48}}> / </span> A GLOBAL COLLECTIVE</p>
-    </motion.div>
-    <motion.h1 initial={{opacity:0,y:34}} animate={{opacity:1,y:0}} transition={transition(.12)}>WE RISE<br/><em>together.</em></motion.h1>
-    <motion.p className="ascHeroIntro" initial={{opacity:0,y:25}} animate={{opacity:1,y:0}} transition={transition(.3)}>A global movement cultivating a regenerative civilization. Together, we can restore the land, nourish communities and connect humanity beyond borders.</motion.p>
+    <div role="region" aria-roledescription="carousel" aria-label="The Ascenders mission" id="what-is-ascenders" onPointerEnter={e=>{if(e.pointerType==="mouse")setHovered(true);}} onPointerLeave={()=>setHovered(false)} onFocusCapture={e=>{if(e.target.matches(":focus-visible")&&!e.currentTarget.contains(e.relatedTarget as Node))setPaused(true);}} onKeyDown={e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();go(e.key==="ArrowRight"?1:-1);}}}>
+     <AnimatePresence mode="wait" initial={false}>
+      <motion.div key={active} initial={{opacity:0,x:reduceMotion?0:20}} animate={{opacity:1,x:0}} exit={{opacity:0,x:reduceMotion?0:-20}} transition={{duration:reduceMotion?0:.28}} drag="x" dragConstraints={{left:0,right:0}} dragElastic={.12} onDragEnd={(_,info)=>{if(Math.abs(info.offset.x)>45)go(info.offset.x<0?1:-1);}} style={{touchAction:"pan-y",minHeight:"clamp(260px,32vw,390px)",display:"flex",flexDirection:"column",justifyContent:"center"}} aria-live={paused?"polite":"off"} role="group" aria-roledescription="slide" aria-label={`${active+1} of ${heroSlides.length}`}>
+       <div style={{display:"flex",alignItems:"center",gap:14}}>{slide.Icon?<slide.Icon size={42} strokeWidth={1.3} aria-hidden="true"/>:<Image src="/logo.PNG" alt="" width={58} height={58} style={{objectFit:"contain",filter:"drop-shadow(0 0 14px #e2b95e70)"}}/>}<p className="ascKicker">{slide.label}</p></div>
+       <h1 style={active===0?undefined:{fontSize:"clamp(2.5rem,6.5vw,6rem)",overflowWrap:"anywhere"}}>{slide.lead}<br/><em>{slide.accent}</em></h1>
+       <p className="ascHeroIntro">{slide.copy}</p>
+      </motion.div>
+     </AnimatePresence>
+     <div style={{display:"flex",alignItems:"center",gap:5,flexWrap:"wrap",margin:"12px 0 20px"}}>
+      <button type="button" aria-label="Previous slide" onClick={()=>go(-1)} style={{border:"1px solid currentColor",borderRadius:"50%",width:38,height:38,background:"transparent",color:"inherit",cursor:"pointer"}}>←</button>
+      {heroSlides.map((item,i)=><button key={item.label} type="button" aria-label={`Go to slide ${i+1}: ${item.lead}`} aria-current={i===active?"true":undefined} onClick={()=>{setPaused(true);setActive(i);}} style={{padding:8,background:"transparent",border:0,color:"inherit",cursor:"pointer"}}><span style={{display:"block",width:i===active?24:8,height:3,borderRadius:3,background:"currentColor",opacity:i===active?1:.4}}/></button>)}
+      <button type="button" aria-label="Next slide" onClick={()=>go(1)} style={{border:"1px solid currentColor",borderRadius:"50%",width:38,height:38,background:"transparent",color:"inherit",cursor:"pointer"}}>→</button>
+      <button type="button" aria-label={paused||(reduceMotion&&!motionOverride)?"Play slideshow":"Pause slideshow"} onClick={()=>{if(paused||(reduceMotion&&!motionOverride)){setMotionOverride(true);setPaused(false);}else setPaused(true);}} style={{border:"1px solid currentColor",borderRadius:"50%",width:38,height:38,background:"transparent",color:"inherit",cursor:"pointer",flexShrink:0}}>{paused||(reduceMotion&&!motionOverride)?"▶":"Ⅱ"}</button><span style={{fontSize:12,opacity:.65,marginLeft:4}}>{String(active+1).padStart(2,"0")} / {String(heroSlides.length).padStart(2,"0")}</span>
+     </div>
+    </div>
     <motion.div className="ascActions" initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={transition(.45)}>
-     <Link className="ascButton" href="https://hub.theascendersclub.com/" target="_blank" rel="noopener noreferrer">Explore Ascenders Hub <ArrowUpRight aria-hidden="true"/></Link>
+     {"shop" in slide && slide.shop?<Link className="ascButton" href="https://shop.theascendersclub.com/" target="_blank" rel="noopener noreferrer">Shop the collection <ArrowUpRight aria-hidden="true"/></Link>:<Link className="ascButton" href="https://hub.theascendersclub.com/" target="_blank" rel="noopener noreferrer">Explore Ascenders Hub <ArrowUpRight aria-hidden="true"/></Link>}
      <Link className="ascButton ascButtonOutline" href="/about#our-philosophy">Discover our philosophy <ArrowRight aria-hidden="true"/></Link>
     </motion.div>
    </div>
    <div className="ascHeroFooter"><span>THE ASCENDERS CLUB</span><span>CONNECT / COLLABORATE / CULTIVATE</span><span>ONE WORLD · MANY PATHS</span></div>
   </section>
-  <section className="ascWrap ascSection ascSplit ascEditorialSplit" id="what-is-ascenders">
-   <div><p className="ascOverline">WHAT IS ASCENDERS?</p><h2>Cultivating a <em>regenerative civilization.</em></h2></div>
-   <div><p>We unite people and organizations across disciplines to turn shared knowledge into practical solutions for people and planet.</p></div>
-  </section>
-  <section className="ascAlt ascSection" aria-labelledby="global-challenges">
-   <div className="ascWrap"><div className="ascHeading"><div><p className="ascOverline">NO MAN LEFT BEHIND</p><h2 id="global-challenges">Three global challenges. <em>One interconnected solution.</em></h2></div></div>
-    <div className="ascPlatformPanels">
-     <article className="ascPlatformPanel ascPlatformPanel0"><div className="ascPlatformInside"><div className="ascPlatformCopy"><span className="ascPlatformIndex">01 / 03</span><h3>Climate</h3><p>Restore living ecosystems through regenerative agriculture, healthy soils and biodiversity.</p></div><PlatformArt kind={0}/></div></article>
-     <article className="ascPlatformPanel ascPlatformPanel1"><div className="ascPlatformInside"><div className="ascPlatformCopy"><span className="ascPlatformIndex">02 / 03</span><h3>Hunger</h3><p>Help communities grow their own food, share skills and build resilient local economies.</p></div><PlatformArt kind={1}/></div></article>
-     <article className="ascPlatformPanel ascPlatformPanel2"><div className="ascPlatformInside"><div className="ascPlatformCopy"><span className="ascPlatformIndex">03 / 03</span><h3>Isolation</h3><p>Connect changemakers across borders so ideas, resources and initiatives can flourish together.</p></div><PlatformArt kind={2}/></div></article>
-    </div>
-   </div>
-  </section>
-  <section className="ascWrap ascSection ascSplit ascEditorialSplit">
-   <div><p className="ascOverline">ONE MOVEMENT / TWO DIMENSIONS</p><h2>Beyond borders. <em>Rooted in nature.</em></h2></div>
-   <div><p><strong>Digital presence.</strong> Connect, learn and create together through our global platforms.</p><p><strong>Physical presence.</strong> Build towards regenerative farms, community food systems and educational spaces. Our commercial activities help support this vision.</p></div>
-  </section>
-  <section className="ascWrap ascSection ascSplit ascEditorialSplit">
-   <div><p className="ascOverline">THE UNDERLYING PRINCIPLE</p><h2>Everything is<br/><em>connected.</em></h2></div>
-   <div><p>The health of our communities and the health of our planet are inseparable. Our philosophy begins with this understanding.</p><Link className="ascTextLink" href="/about#our-philosophy">Our philosophy <ArrowUpRight size={16} style={{verticalAlign:"middle",marginLeft:8}}/></Link></div>
-  </section>
-  <section className="ascAlt ascSection">
+  <section className="ascAlt ascSection" id="platforms" style={{paddingBlock:"clamp(32px,5vw,64px)"}}>
    <div className="ascWrap"><div className="ascHeading"><div><p className="ascOverline">ONE COMMUNITY / THREE EXPERIENCES</p><h2>A universe of <em>possibility.</em></h2></div><p>Three interconnected experiences bring people, knowledge and stories together. Discover one interest and encounter a world beyond it.</p></div>
     <div className="ascPlatformPanels">{platforms.map(({number,name,label,description,href,Icon},i)=><article className={"ascPlatformPanel ascPlatformPanel"+i} key={name}><Link className="ascPlatformInside" href={["/hub","/academy","/media"].includes(href)?("https://"+href.slice(1)+".theascendersclub.com/"):href} target="_blank" rel="noopener noreferrer"><div className="ascPlatformCopy"><span className="ascPlatformIndex">{number} / 03 <Icon size={16} strokeWidth={1.4}/></span><span className="ascOverline">{label}</span><h3>{name}</h3><p>{description}</p><span className="ascPlatformAction">Explore platform <ArrowUpRight size={17}/></span></div><PlatformArt kind={i}/></Link></article>)}</div>
    </div>
   </section>
   <PerceptionSequence/>
-  <section className="ascWrap ascSection ascSplit ascEditorialSplit"><div><p className="ascOverline">BEYOND DISCIPLINES / BEYOND BORDERS</p><h2>For those who <em>create change.</em></h2></div><div><p>Community builders, artists, scientists, educators, entrepreneurs, and stewards of nature. This is a place for individuals and organizations united not by prestige, but by purpose.</p><Link className="ascButton" href="/contact">Collaborate with us <ArrowUpRight aria-hidden="true"/></Link></div></section>
+  <section className="ascWrap ascSection ascSplit ascEditorialSplit" style={{paddingBlock:"clamp(28px,4vw,48px)"}}><div><p className="ascOverline">BEYOND DISCIPLINES / BEYOND BORDERS</p><h2>For those who <em>create change.</em></h2></div><div><p>Community builders, artists, scientists, educators, entrepreneurs, and stewards of nature. This is a place for individuals and organizations united not by prestige, but by purpose.</p><Link className="ascButton" href="/contact">Collaborate with us <ArrowUpRight aria-hidden="true"/></Link></div></section>
   <section className="ascClosing"><div className="ascWrap"><p className="ascOverline">THE FUTURE IS COLLECTIVE</p><h2>Become part of<br/><em>what comes next.</em></h2><p>Bring your knowledge, your creativity or your initiative. There is a place for you in what we are building.</p><Link className="ascButton" href="https://hub.theascendersclub.com/" target="_blank" rel="noopener noreferrer">Discover Ascenders Hub <ArrowUpRight aria-hidden="true"/></Link></div></section>
  </main>;
 }
