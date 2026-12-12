@@ -5,7 +5,7 @@ let map=null,markers=new Map();
 const valid=p=>p&&p.latitude!=null&&p.longitude!=null&&Number.isFinite(+p.latitude)&&Number.isFinite(+p.longitude)&&Math.abs(+p.latitude)<=90&&Math.abs(+p.longitude)<=180;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function legend(items,events){
- const categories=[...new Set([...items.map(x=>events?(x.category||"Event"):"Project"),...(events?["Business"]:[])])].sort();
+ const categories=[...new Set(items.map(x=>events?(x.category||"Event"):"Project"))].sort();
  if(!categories.length)return "";
  return '<div class="map-legend" aria-label="Map pin guide"><strong>PIN GUIDE</strong>'+categories.map(c=>'<button type="button" data-pin-category="'+esc(c)+'"><i style="background:'+(colors[c]||"#5c7888")+'"></i>'+esc(c)+'</button>').join("")+'</div>';
 }

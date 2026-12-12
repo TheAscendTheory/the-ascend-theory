@@ -1,12 +1,12 @@
 {
   "standalone/academy/app-icon.png": "4536005fbca8d4e000148476a3ae135300a9c9fb",
   "standalone/academy/brand.png": "a648c982f9c0add519cac4e90b81500773ada923",
-  "standalone/academy/index.html": "5e3fb7410d94f2b2e09e6e269fecff311467b4cf",
+  "standalone/academy/index.html": "f8e03168bcbc9edc20c52b09f1320e892a5cfd68",
   "standalone/hub/app-icon.png": "4be9cd6e0c75961e61b7cf6b635af02856fa4e02",
   "standalone/hub/brand.png": "f0557eff944e1c504d2d58b91a9d3f93f4ce6b44",
-  "standalone/hub/index.html": "17424c49ee6055b82c517e0b4614c5a54d0a6c0f",
-  "standalone/hub/map.js": "c3d85a794f12e2f91bc6dd0554b9aaab9b99e43e",
+  "standalone/hub/index.html": "dc76b7a7d0cd81a93584bdab362b7903b5c37587",
+  "standalone/hub/map.js": "0c25d503c53e3214e9a233c1ccd10c69acf81c83",
   "standalone/media/app-icon.png": "780616e6268bd68b1c01ebab0937c28fbb7f2aa0",
   "standalone/media/brand.png": "070ec18f7273de75444eac44cfd14ca49d571535",
-  "standalone/media/index.html": "30406b19ec7e5e6e5370a14726aeef2d3af5c975"
+  "standalone/media/index.html": "d1adc01ed3e5b280850209213f40606dc48525f7"
 }
